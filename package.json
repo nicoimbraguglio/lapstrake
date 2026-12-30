@@ -1,0 +1,48 @@
+{
+  "name": "lapstrake",
+  "version": "0.1.0",
+  "description": "One HTML tag that lets readers change part of a page, keep their version, and still get the author's updates.",
+  "keywords": [
+    "html",
+    "custom-element",
+    "web-component",
+    "merge",
+    "three-way-merge",
+    "local-first",
+    "offline",
+    "editable",
+    "fork"
+  ],
+  "author": "Nico Imbraguglio",
+  "license": "Apache-2.0",
+  "main": "lapstrake.js",
+  "bin": {
+    "lapstrake": "cli.js"
+  },
+  "files": [
+    "lapstrake.js",
+    "lapstrake-offline.js",
+    "cli.js",
+    "RULEBOOK.md",
+    "rules",
+    "starter"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicoi00/lapstrake.git"
+  },
+  "homepage": "https://nicoi00.github.io/lapstrake/demo/",
+  "bugs": {
+    "url": "https://github.com/nicoi00/lapstrake/issues"
+  }
+}

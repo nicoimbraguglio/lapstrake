@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A copy that’s yours, but still gets updates</title>
+<style>
+:root{--bg:#f3f6f7;--page:#fff;--ink:#17252b;--soft:#52656d;--line:#b9c7cc;--mark:#0b5f78;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10181b;--page:#1b272c;--ink:#e6eef1;--soft:#a0b2ba;--line:#3a4b53;--mark:#7fcfe6;--on:#08252f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 64px}
+main{max-width:680px;margin:0 auto}h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-wrap:balance}.soft{color:var(--soft);margin:0 0 16px}
+.page{background:var(--page);border:1px solid var(--line);border-radius:4px;padding:16px 24px;margin:24px 0}#guide h2{font-size:24px;line-height:1.25;margin:8px 0}#guide p,#guide ul{margin:0 0 12px}#guide[contenteditable]{outline:2px solid var(--mark);outline-offset:8px}[data-lapstrake-bar]{border-color:var(--line)!important}
+.author{border-top:3px solid var(--mark);padding-top:16px}.author h2{font-size:20px;margin:0 0 4px}.author button{font:inherit;background:var(--mark);color:var(--on);border:0;border-radius:4px;padding:10px 16px;min-height:44px;margin:0 8px 8px 0;cursor:pointer}.author button.quiet{background:none;color:inherit;border:1px solid var(--line)}.author button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+</style></head><body><main>
+<h1>A copy that’s yours, but still gets updates</h1>
+<p class="soft">Someone shared this packing list with you. Remove what you don’t need and add your own things. Then have them publish an update and see what happens to your changes.</p>
+<div class="page"><a-plank id="guide">
+<h2>Weekend packing list</h2>
+<p>Pack for two nights.</p>
+<ul><li>Phone charger</li><li>Rain jacket</li><li>Water bottle</li><li>Snacks</li></ul>
+<p>Meet at the trailhead at 9:00.</p>
+</a-plank></div>
+<section class="author"><h2>Be the person who shared it</h2><p class="soft" id="said">They haven’t changed anything yet.</p><button id="pub">Publish an update</button><button id="reset" class="quiet">Reset the demo</button></section>
+<p class="soft" style="margin-top:32px">To see it ask you a question, change the meeting time before the second update.</p>
+<p class="soft">Planned for <a href="https://sobofirm.com/slait/" style="color:inherit">Slait</a>, a private notes app for iPhone that’s coming soon.</p>
+</main>
+<script>/*PLANK*/</script>
+<script>
+const $=id=>document.getElementById(id),V=[$('guide').innerHTML];
+V[1]=V[0].replace('</li></ul>','</li><li>First aid kit</li></ul>');
+V[2]=V[1].replace('at 9:00','at 8:00');
+const SAID=['They haven’t changed anything yet.','Update 1: added a first aid kit.','Update 2: the meeting time moved from 9:00 to 8:00.'];
+let n=0;try{n=Math.min(2,+localStorage.getItem('lapstrake-demo')||0)}catch(e){}
+let page;addEventListener('DOMContentLoaded',()=>{page=$('guide').lapstrake;page.refresh(V[n])});
+const draw=()=>{$('said').textContent=SAID[n];$('pub').disabled=n===2;$('pub').textContent=n===1?'Publish another update':'Publish an update'};draw();
+$('pub').onclick=()=>{n++;try{localStorage.setItem('lapstrake-demo',n)}catch(e){}draw();page.refresh(V[n])};
+$('reset').onclick=()=>{try{for(const k of Object.keys(localStorage))if(k.startsWith('lapstrake'))localStorage.removeItem(k)}catch(e){}location.reload()};
+</script></body></html>
