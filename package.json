@@ -39,10 +39,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nicoi00/lapstrake.git"
+    "url": "git+https://github.com/nicoimbraguglio/lapstrake.git"
   },
-  "homepage": "https://nicoi00.github.io/lapstrake/demo/",
+  "homepage": "https://nicoimbraguglio.github.io/lapstrake/demo/",
   "bugs": {
-    "url": "https://github.com/nicoi00/lapstrake/issues"
+    "url": "https://github.com/nicoimbraguglio/lapstrake/issues"
   }
 }

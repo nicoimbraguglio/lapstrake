@@ -4,7 +4,7 @@
 
 *In a lapstrake boat, each plank overlaps the next and they're fastened together. On a Lapstrake page, your version overlaps the original, and the two stay connected.*
 
-![A shared packing list with a reader's own changes, and a question about one line both people changed](https://raw.githubusercontent.com/nicoi00/lapstrake/main/demo/screenshot.png)
+![A shared packing list with a reader's own changes, and a question about one line both people changed](https://raw.githubusercontent.com/nicoimbraguglio/lapstrake/main/demo/screenshot.png)
 
 On a normal page you can read, or you can copy and paste and lose touch with the original. Lapstrake adds one tag that gives you both:
 
@@ -26,7 +26,7 @@ There's no account, server or browser extension. Without the script, it's still 
 
 ## Try it
 
-**[Open the demo](https://nicoi00.github.io/lapstrake/demo/)**. Nothing to install.
+**[Open the demo](https://nicoimbraguglio.github.io/lapstrake/demo/)**. Nothing to install.
 
 ## Build a page with it
 
@@ -76,7 +76,7 @@ Being able to borrow something doesn't mean you're allowed to. `lapstrake copy` 
 - Borrowed parts update when the author runs the command, not by themselves. Some sites show automated tools a robot check instead of the page.
 - It hasn't been tested on real phones or with screen readers.
 
-Found something broken? Please open an issue.
+Found something broken? Please [open an issue](https://github.com/nicoimbraguglio/lapstrake/issues).
 
 ## Reading the code
 
