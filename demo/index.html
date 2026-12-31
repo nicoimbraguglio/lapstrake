@@ -967,6 +967,6 @@ const SAID=['They haven’t changed anything yet.','Update 1: added a first aid 
 let n=0;try{n=Math.min(2,+localStorage.getItem('lapstrake-demo')||0)}catch(e){}
 let page;addEventListener('DOMContentLoaded',()=>{page=$('guide').lapstrake;page.refresh(V[n])});
 const draw=()=>{$('said').textContent=SAID[n];$('pub').disabled=n===2;$('pub').textContent=n===1?'Publish another update':'Publish an update'};draw();
-$('pub').onclick=()=>{n++;try{localStorage.setItem('lapstrake-demo',n)}catch(e){}draw();page.refresh(V[n])};
+$('pub').onclick=()=>{const done=[...document.querySelectorAll('[data-lapstrake-bar] button')].find(b=>b.textContent==='Done');if(done)done.click();n++;try{localStorage.setItem('lapstrake-demo',n)}catch(e){}draw();page.refresh(V[n])};
 $('reset').onclick=()=>{try{for(const k of Object.keys(localStorage))if(k.startsWith('lapstrake'))localStorage.removeItem(k)}catch(e){}location.reload()};
 </script></body></html>
